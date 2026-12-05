@@ -19,10 +19,10 @@
 	    def draw(self,screen):
 	        pygame.draw.rect(screen,(0,255,0), (self.x,self.y,60,30)) # determines the height and length of the barrier 
 			#Creating Objects for the four different Barriers
-barrier1= Barriers(100,450)
-barrier2= Barriers(260,450)
-barrier3= Barriers(450,450)
-barrier4= Barriers(640,450)
+barrier1= Barriers(80,450)
+barrier2= Barriers(2540,450)
+barrier3= Barriers(440,450)
+barrier4= Barriers(620,450)
 
 # Damanging the barriers
 #barrier1.barrierdamage(0,3)

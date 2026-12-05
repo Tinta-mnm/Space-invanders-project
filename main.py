@@ -25,8 +25,22 @@ class alien:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.image = pygame.image.load('alien.png')
+        self.alien_type = alien_type
+
+    if alien_type == 1:
+            self.image = pygame.image.load("alien1.png").convert_alpha()
+            ##octopus(large)
+        elif alien_type == 2:
+            self.image = pygame.image.load("alien2.png").convert_alpha()    
+            ##crab(medium)
+        elif alien_type == 3:
+            self.image = pygame.image.load("alien3.png").convert_alpha()
+            ##squid(small)
+        ## creating a collision box for the alien
         self.rect = self.image.get_rect(topleft=(self.x, self.y))
+    
+
+    
 
     def draw(self, screen):
         screen.blit(self.image, (self.x, self.y))

@@ -23,4 +23,22 @@ def draw_player(surface, x, y):
         for col_idx, pixel in enumerate(row):
             if pixel:
                 pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
+
+   # === PLAYER MOVEMENT ===
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and player_x > 0:
+        player_x -= PLAYER_SPEED
+    if keys[pygame.K_RIGHT] and player_x < SCREEN_WIDTH - PLAYER_W:
+        player_x += PLAYER_SPEED
+
+    
+    # UPDATE BULLETS
+    for b in player_bullets[:]:
+        b.y += PLAYER_BULLET_SPEED
+        if b.y < 0:
+            player_bullets.remove(b)
+    for b in enemy_bullets[:]:
+        b.y += ENEMY_BULLET_SPEED
+        if b.y > SCREEN_HEIGHT:
+            enemy_bullets.remove(b)
               

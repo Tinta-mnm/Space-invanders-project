@@ -3,6 +3,13 @@ import random
 import math
 pygame.init()
 
+##screen settings
+Screen_width = 800
+Screen_height = 600  
+screen = pygame.display.set_mode(Screen_width, Screen_height)
+pygame.display.set_caption("Space Invaders")
+
+##boundrys
 boundary = 800, 600
 boarder = 15
 screen = pygame.display.set_mode(boundary)
@@ -39,5 +46,26 @@ class alien:
             self.move(0, 10)
             self.dx *= -1
     self.move(random.randint(-9, 9), random.randint(-9, 9))
+
+##def functions to call on in the main loop
+
+
+
+
+
+
+## main loop
+while True:
+    ##the screen settings
+    screen.fill(Black)
+
+
+    
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+    
+
 
 

@@ -46,10 +46,20 @@ class alien:
         self.x += self.speed * self.direction
         self.rect.x = self.x
      
+    
+    
     def draw(self,surface):
         ##draws the alien on the screen if it is alive
         if self.alive:
             surface.blit(self.image, (self.x, self.y))
+    
+    
+    def drop_down(self):
+        ##for when it hits a wall it will drop down and change direction
+        self.y += 20
+        self.rect.y = self.y
+        self.direction *= -1
+
 
 class Laser:
     ##laser class for aliens

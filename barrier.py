@@ -11,4 +11,10 @@
 	    pygame.draw.rect(screen,(0,255,0), (250,450,60,30))
 	    pygame.display.flip() #updates your screen depending on the window screen
 	pygame.quit()
-	
+	#Defining a Class/Objects for Barriers
+	class Barriers:
+	    def __init_(self,x,y):
+	        self.x = x #This will store the sizes of the barriers horizontal
+	        self.y= y #This will help us asign positions for the four barriers
+	    def draw(self,screen):
+	        pygame.draw.rect(screen,(0,255,0), (self.x,self.y,60,30)) # determines the height and length of the barrier 

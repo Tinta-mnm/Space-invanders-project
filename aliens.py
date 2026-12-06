@@ -19,74 +19,109 @@ Red = (255, 0, 0)
 
 clock = pygame.time.Clock()
 
-class alien:
-    ## the different alien types
+#alien clas
+class Alien:
     def __init__(self, x, y, alien_type):
         self.x = x
         self.y = y
         self.alien_type = alien_type
-
-        ## it will change the speeds as the code progresses
         self.speed = 1
         self.direction = 1
         self.alive = True
 
-        if alien_type == 1:
-            self.image = pygame.image.load("alien1.png").convert_alpha()
-            ##octopus(large)
-        elif alien_type == 2:
-            self.image = pygame.image.load("alien2.png").convert_alpha()    
-            ##crab(medium)
-        elif alien_type == 3:
-            self.image = pygame.image.load("alien3.png").convert_alpha()
-            ##squid(small)
-        ## creating a collision box for the alien
+        if alien_type == 1:  # Octopus
+            self.pattern = [
+                [0,0,1,0,0,0,0,1,0,0],
+                [0,0,0,1,0,0,1,0,0,0],
+                [0,0,1,1,1,1,1,1,0,0],
+                [0,1,1,0,1,1,0,1,1,0],
+                [1,1,1,1,1,1,1,1,1,1],
+                [1,0,1,1,1,1,1,1,0,1],
+                [1,0,1,0,0,0,0,1,0,1],
+                [0,0,0,1,1,0,0,0,0,0]
+            ]
+            self.colour = RED
+        elif alien_type == 2:  # Crab
+            self.pattern = [
+                [0,1,0,0,0,0,0,0,1,0],
+                [1,1,1,0,0,0,0,1,1,1],
+                [1,1,1,1,1,1,1,1,1,1],
+                [1,1,0,1,1,1,1,0,1,1],
+                [0,0,1,1,1,1,1,1,0,0],
+                [0,1,1,0,0,0,0,1,1,0],
+                [1,1,0,0,0,0,0,0,1,1]
+            ]
+            self.colour = ORANGE
+        else:  # Squid
+            self.pattern = [
+                [0,0,0,1,1,1,1,0,0,0],
+                [0,0,1,1,1,1,1,1,0,0],
+                [0,1,1,0,1,1,0,1,1,0],
+                [1,1,1,1,1,1,1,1,1,1],
+                [0,0,1,1,0,0,1,1,0,0],
+                [0,1,1,0,1,1,0,1,1,0],
+                [1,0,0,0,1,1,0,0,0,1]
+            ]
+            self.colour = YELLOW
+
+        # Create pixel image
+        pixel_size = 4
+        height = len(self.pattern)
+        width = len(self.pattern[0])
+        self.image = pygame.Surface((width * pixel_size, height * pixel_size), pygame.SRCALPHA)
+
+        for row in range(height):
+            for col in range(width):
+                if self.pattern[row][col] == 1:
+                    pygame.draw.rect(self.image, self.colour,
+                                     (col * pixel_size, row * pixel_size, pixel_size, pixel_size))
+
         self.rect = self.image.get_rect(topleft=(self.x, self.y))
-    
-    ##checking if the alien is alive or not to continue moving the alien
+
     def update(self):
         if not self.alive:
             return
         self.x += self.speed * self.direction
-        self.rect.x = self.x
+        self.rect.x = int(self.x)
 
-    def draw(self,surface):
-        ##draws the alien on the screen if it is alive
+    def draw(self, surface):
         if self.alive:
-            surface.blit(self.image, (self.x, self.y))
-    
-    
+            surface.blit(self.image, self.rect)
+
     def drop_down(self):
-        ##for when it hits a wall it will drop down and change direction
-        self.y += 20
+        self.y += 5
         self.rect.y = self.y
         self.direction *= -1
-
-
-
+#laser class
 class Laser:
-    def __init__(self, x, y, speed, is_enemy=False, colour=(255, 0, 255)):
+    def __init__(self, x, y, speed, is_enemy=False, colour=RED):
         self.x = x
         self.y = y
         self.speed = speed
         self.is_enemy = is_enemy
         self.active = True
 
-        self.image = pygame.Surface((5, 20))
+        self.image = pygame.Surface((4, 12))
         self.image.fill(colour)
-        self.rect = self.image.get_rect(center=(self.x, self.y))
-    
-    def alien_shoot(aliens, enemy_lasers):
-        if random.random() < 0.02:
-            shooter = random.choice(shooter)
-            laser = laser(
-                shooter.x + shooter.width // 2,
-                shooter.y + shooter.height,
-                speed = 5,
-                is_enemy=True,
-                color=(255, 0, 0)
-            )
-            enemy_lasers.append(laser)
+        self.rect = self.image.get_rect(center=(x, y))
+
+    def update(self):
+        if not self.active:
+            return
+        self.y += self.speed
+        self.rect.y = int(self.y)
+
+        if self.y < -20 or self.y > SCREEN_HEIGHT + 20:
+            self.active = False
+
+    def draw(self, surface):
+        if self.active:
+            surface.blit(self.image, self.rect)
+
+
+
+
+
 
 def spawn_aliens():
     start_x = 80

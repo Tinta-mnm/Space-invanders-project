@@ -21,7 +21,23 @@ barrier1= Barriers(75,450)
 barrier2= Barriers(255,450)
 barrier3= Barriers(435,450)
 barrier4= Barriers(615,450)
-		
+	
+#Damanging the barriers
+barrier1.barrierdamage(0,3)
+print(barrier1.barriercollision(pygame.Rect(105,450,2,10)))
+
+def barrierdamage(self,row,column): #This will allow the barriers to break down if they are hit
+        self.shape[row][column] =0
+    def barriercollision(self,bullet):
+        for row in range(5):
+            for column in range(10):
+                if self.shape[row][column] ==1:
+                     block = pygame.Rect(self.x + column * 10, self.y + row * 10,10,10)
+                     if block.colliderect(bullet):
+                        self.barrierdamage(row,column)
+                        return True
+        return False
+
 	#Creating An If Statement to determine screen color
 running =True
 while running:

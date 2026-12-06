@@ -42,3 +42,38 @@ def draw_player(surface, x, y):
         if b.y > SCREEN_HEIGHT:
             enemy_bullets.remove(b)
               
+# COLLISIONS: Player Bullets vs Enemies 
+    for pb in player_bullets[:]:
+        hit = False
+        for e in enemies:
+            if e["alive"] and pb.colliderect(e["rect"]):
+                e["alive"] = False
+                player_bullets.remove(pb)
+                score += ALIEN_TYPES[e["type"]]["points"]
+                hi_score = max(hi_score, score)
+                hit = True
+                break
+        if hit:
+            continue
+        for barrier in barriers:
+            if barrier.check_hit(pb):
+                player_bullets.remove(pb)
+                break
+
+
+    # COLLISIONS: Enemy Bullets vs Player & Barriers 
+    player_rect = pygame.Rect(player_x, PLAYER_Y, PLAYER_W, PLAYER_H)
+    for eb in enemy_bullets[:]:
+        if not invulnerable and eb.colliderect(player_rect):
+            enemy_bullets.remove(eb)
+            lives -= 1
+            if lives <= 0:
+                game_over = True
+            else:
+                invulnerable = True
+                respawn_timer = 0
+            break
+        for barrier in barriers:
+            if barrier.check_hit(eb):
+                enemy_bullets.remove(eb)
+                break

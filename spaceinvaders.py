@@ -77,3 +77,8 @@ def draw_player(surface, x, y):
             if barrier.check_hit(eb):
                 enemy_bullets.remove(eb)
                 break
+
+ # Player respwan - MUTINTA
+    if not invulnerable or respawn_timer % 10 < 5:
+        draw_player(screen, player_x, PLAYER_Y)
+

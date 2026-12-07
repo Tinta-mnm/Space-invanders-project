@@ -12,8 +12,8 @@ class Barriers:
             [0,0,0,3,3,3,3,0,0,0], # Changed it to 4's instead of 1's because it is now storing the barrier health as well
             [0,3,3,3,3,3,3,3,3,0],
             [3,3,3,3,3,3,3,3,3,3],
-            [4,4,4,0,0,0,0,3,3,3],
-            [4,4,4,0,0,0,0,4,4,4]
+            [3,3,3,0,0,0,0,3,3,3],
+            [3,3,3,0,0,0,0,3,3,3]
         ]
 
     def draw(self,screen): # This will display the shape of the four barriers

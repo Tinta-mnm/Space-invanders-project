@@ -1,11 +1,12 @@
-## ARI: responsible for the score, high score, game over / win screen,and reset
+## ARI: responsible for the score, high score, game over / win screen, reset and the leaderboard
 ## This is a draft, each piece pastes into main.py
-import pygame
-pygame.init()
+import leaderboard
 #Variables, what the game starts with
 score = 0
-hi_score = 0
-hi_at_start = 0        
+hi_score = leaderboard.get_hi_score()
+hi_at_start = hi_score    
+score_saved = False
+game_over_timer = 0
 
 game_over = False
 game_won = False
@@ -22,18 +23,21 @@ def get_points(alien_type):
     else:
         return 0
 
-#When the player shoots down an alien this will add the ppropreite amount to the score, add this to game loop
-score += get_points(alien["type"])
 
-#if score exeeds current hgiht score, update the high score
-if score > hi_score:
-    hi_score = score
+#When the player shoots down an alien this will add the appropriate  amount to the score, add this to game loop
+score += ALIEN_TYPES[e["type"]]["points"]
 
-#Function to reset the game so player can reset after after winning or losing
+#if score exeeds current high score, update
+    if score > hi_score:
+        hi_score = score
+
+#Function to reset the game so player can reset after  winning or losing
 def reset_game():
     global enemies, barriers, player_bullets, enemy_bullets, player_x
     global score, lives, game_over, game_won, enemy_direction
-    global invulnerable, respawn_timer, frame_counter, hi_at_start
+    global invulnerable, respawn_timer, frame_counter
+    global hi_at_start, score_saved, game_over_timer
+   
     enemies.clear()
     for row_idx in range(3):
         for col in range(10):
@@ -56,6 +60,9 @@ def reset_game():
     invulnerable = False
     respawn_timer = 0
     frame_counter = 0
+    hi_at_start = hi_score 
+    score_saved = False
+    game_over_timer = 0 
 
 #Winning if statement
 if not alive_enemies:
@@ -63,6 +70,12 @@ if not alive_enemies:
 
 #Display for game over or winning the game (and score)
 if game_over or game_won:
+    if not score_saved:
+        leaderboard.update_leaderboard(score)
+        hi_score = leaderboard.get_hi_score()
+        score_saved = True
+        
+    game_over_timer += 1
     font_big = pygame.font.Font(None, 56)
     font_sm = pygame.font.Font(None, 32)
     msg = "GAME OVER" if game_over else "YOU WIN!"
@@ -71,13 +84,22 @@ if game_over or game_won:
     screen.blit(text, text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2)))
     screen.blit(restart, restart.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 60)))
 
-    final = font_sm.render(f"Score: {score}", True, WHITE)
+   final = font_sm.render(f"Score: {score}", True, WHITE)
     screen.blit(final, final.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 100)))
     if score > hi_at_start:
         new_hi = font_sm.render("NEW HIGH SCORE!", True, YELLOW)
         screen.blit(new_hi, new_hi.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 140)))
 
+
     pygame.display.flip()
     continue
 
+#Font that'll appear on screen
+font_sm = pygame.font.Font(None, 28)
+font_sc = pygame.font.Font(None, 32)
+#display SCORE and HI-SCORE on screen 
+screen.blit(font_sm.render("SCORE<1>", True, CYAN), (40, 12))
+screen.blit(font_sc.render(f"{score:06d}", True, WHITE), (40, 36))
+screen.blit(font_sm.render("HI-SCORE", True, WHITE), (SCREEN_WIDTH//2 - 60, 12))
+screen.blit(font_sc.render(f"{hi_score:06d}", True, WHITE), (SCREEN_WIDTH//2 - 60, 36))
 

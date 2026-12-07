@@ -77,3 +77,72 @@ ALIEN_TYPES = [
     {"color": YELLOW,  "points": 20},
     {"color": RED,     "points": 10},
 ]
+
+
+
+
+
+# Draw ALIENS 
+
+
+
+
+def draw_alien(surface, x, y, alien_type):
+    patterns = [
+        [
+            [0,0,1,0,0,0,0,1,0,0],
+            [0,0,0,1,0,0,1,0,0,0],
+            [0,0,1,1,1,1,1,1,0,0],
+            [0,1,1,0,1,1,0,1,1,0],
+            [1,1,1,1,1,1,1,1,1,1],
+            [1,0,1,1,1,1,1,1,0,1],
+            [1,0,1,0,0,0,0,1,0,1],
+            [0,0,0,1,1,1,1,0,0,0],
+        ],
+        [
+            [0,1,0,0,0,0,0,0,1,0],
+            [0,0,1,0,0,0,0,1,0,0],
+            [0,0,1,1,1,1,1,1,0,0],
+            [0,1,1,0,1,1,0,1,1,0],
+            [1,1,1,1,1,1,1,1,1,1],
+            [1,0,1,1,1,1,1,1,0,1],
+            [0,0,0,1,0,0,1,0,0,0],
+            [0,0,1,0,0,0,0,1,0,0],
+        ],
+        [
+            [0,0,0,1,1,1,1,0,0,0],
+            [0,1,1,1,1,1,1,1,1,0],
+            [1,1,1,0,1,1,0,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1],
+            [0,1,1,1,1,1,1,1,1,0],
+            [0,0,1,0,0,0,0,1,0,0],
+            [0,1,0,0,0,0,0,0,1,0],
+            [1,0,0,0,0,0,0,0,0,1],
+        ]
+    ]
+    pattern = patterns[alien_type]
+    color = ALIEN_TYPES[alien_type]["color"]
+    scale = 2.4  # bigger aliens
+    for row_idx, row in enumerate(pattern):
+        for col_idx, pixel in enumerate(row):
+            if pixel:
+                pygame.draw.rect(surface, color,
+                    (x + col_idx * scale, y + row_idx * scale, 3, 3))
+
+
+
+# Create Game Objects
+
+
+
+enemies = []
+enemy_direction = 1
+formation_x = 60
+formation_y = 80
+for row_idx in range(3):
+    for col in range(10):
+        enemies.append({
+            "rect": pygame.Rect(formation_x + col*48, formation_y + row_idx*45, ENEMY_W, ENEMY_H),
+            "type": row_idx,
+            "alive": True
+        })

@@ -2,9 +2,6 @@ import pygame # RYHNN
 import random
 import sys
 
-
-
-
 pygame.init()
 
 # Screen Settings-
@@ -64,9 +61,6 @@ ALIEN_TYPES = [
 ]
 
 # Draw ALIENS 
-
-
-
 
 def draw_alien(surface, x, y, alien_type):
     patterns = [
@@ -203,19 +197,12 @@ respawn_timer = 0
 frame_counter = 0  # For timing alien movement
 clock = pygame.time.Clock()
 
-
-
-
 # Helper Functions
-
-
 def get_enemy_speed():
     alive = sum(1 for e in enemies if e["alive"])
     if alive == 0:
         return BASE_ENEMY_SPEED * 3
     return BASE_ENEMY_SPEED * (1 + (30 - alive)*0.04)
-
-
 
 
 

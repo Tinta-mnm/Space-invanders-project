@@ -49,7 +49,11 @@ ENEMY_DROP = 15
 MOVE_INTERVAL = 5  # moves every 5 frames = "5 blinks"
 
 
+#Maya - Barriers
 
+NUM_BARRIERS= 4
+BLOCK_SIZE= 4
+BARRIER_HITS = 4
 
 
 # Alien Types
@@ -120,9 +124,56 @@ def draw_player(surface, x, y):
             if pixel:
                 pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
 
+#Maya -Barriers
+ class Barrier:
+    def __init__(self, base_x, base_y):
+        self.x = base_x
+        self.y = base_y
+        self.grid = {}
+        shape = [
+            "    ####    ",
+            "   ########   ",
+            "  ##########  ",
+            "  ###    ###  ",
+            "  ###    ###  ",
+        ]
+        for row_idx, row in enumerate(shape):
+            for col_idx, ch in enumerate(row):
+                if ch == '#':
+                    self.grid[(col_idx, row_idx)] = {"hp": BARRIER_HITS, "active": True}
+
+    def check_hit(self, rect):
+        for (bx, by), block in self.grid.items():
+            if not block["active"]:
+                continue
+            block_rect = pygame.Rect(self.x + bx*BLOCK_SIZE, self.y + by*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE)
+            if rect.colliderect(block_rect):
+                block["hp"] -= 1
+                if block["hp"] <= 0:
+                    block["active"] = False
+                return True
+        return False
+
+    def draw(self, surface):
+        for (bx, by), block in self.grid.items():
+            if block["active"]:
+               
+                if block["hp"] >= 3:
+                    c = GREEN
+                elif block["hp"] == 2:
+                    c = DARK_GREEN
+                else:
+                    c = DARKER_GREEN
+                pygame.draw.rect(surface, c, (self.x + bx*BLOCK_SIZE, self.y + by*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE))
 
 
-# Create Game Objects
+# Create Game Objects - Maya (Barriers)
+
+barriers = []
+BARRIER_Y = PLAYER_Y - 60
+spacing = SCREEN_WIDTH // (NUM_BARRIERS + 1)
+for i in range(NUM_BARRIERS):
+    barriers.append(Barrier(spacing*(i+1) - 24, BARRIER_Y))
 
 
 
@@ -276,7 +327,9 @@ while True:
 
 
 
-
+# Maya - Barriers
+     for b in barriers:
+        b.draw(screen)
 
 
     # Enemies — BIGGER

@@ -184,10 +184,14 @@ for row_idx in range(3):
         })
 
 
+# Game State
+# SCORES - ARI
 
 
 player_x = SCREEN_WIDTH//2 - PLAYER_W//2
-
+lives = 3
+score = 0
+hi_score = 0
 player_bullets = []
 enemy_bullets = []
 game_over = False
@@ -197,6 +201,7 @@ respawn_timer = 0
 frame_counter = 0  # For timing alien movement
 clock = pygame.time.Clock()
 
+
 # Helper Functions
 def get_enemy_speed():
     alive = sum(1 for e in enemies if e["alive"])
@@ -204,6 +209,33 @@ def get_enemy_speed():
         return BASE_ENEMY_SPEED * 3
     return BASE_ENEMY_SPEED * (1 + (30 - alive)*0.04)
 
+# ARI
+def reset_game():
+    global enemies, barriers, player_bullets, enemy_bullets, player_x
+    global score, lives, game_over, game_won, enemy_direction
+    global invulnerable, respawn_timer, frame_counter
+    enemies.clear()
+    for row_idx in range(3):
+        for col in range(10):
+            enemies.append({
+                "rect": pygame.Rect(formation_x + col*48, formation_y + row_idx*45, ENEMY_W, ENEMY_H),
+                "type": row_idx,
+                "alive": True
+            })
+    barriers.clear()
+    for i in range(NUM_BARRIERS):
+        barriers.append(Barrier(spacing*(i+1) - 24, BARRIER_Y))
+    player_bullets.clear()
+    enemy_bullets.clear()
+    player_x = SCREEN_WIDTH//2 - PLAYER_W//2
+    score = 0
+    lives = 3
+    game_over = False
+    game_won = False
+    enemy_direction = 1
+    invulnerable = False
+    respawn_timer = 0
+    frame_counter = 0
 
 
 # Main Game Loop
@@ -231,16 +263,24 @@ while True:
 
 
 
+#  GAME OVER / WIN SCREEN - ARI
+    if game_over or game_won:
+        font_big = pygame.font.Font(None, 56)
+        font_sm = pygame.font.Font(None, 32)
+        msg = "GAME OVER" if game_over else "YOU WIN!"
+        text = font_big.render(msg, True, RED if game_over else GREEN)
+        restart = font_sm.render("Press R to Restart", True, WHITE)
+        screen.blit(text, text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2)))
+        screen.blit(restart, restart.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 60)))
+        pygame.display.flip()
+        continue
 
 
-    # RESPAWN INVULNERABILITY
+    # RESPAWN INVULNERABILITY - ARI
     if invulnerable:
         respawn_timer += 1
         if respawn_timer > FPS*2:
             invulnerable = False
-
-
-
 
 
 
@@ -312,8 +352,27 @@ while True:
                 player_bullets.remove(pb)
                 break
 
+   # WIN CHECK - ARI
+    if not alive_enemies:
+        game_won = True
 
 
+
+
+    # DRAW EVERYTHING
+    font_sm = pygame.font.Font(None, 28)
+    font_sc = pygame.font.Font(None, 32)
+    screen.blit(font_sm.render("SCORE<1>", True, CYAN), (40, 12))
+    screen.blit(font_sc.render(f"{score:06d}", True, WHITE), (40, 36))
+    screen.blit(font_sm.render("HI-SCORE", True, WHITE), (SCREEN_WIDTH//2 - 60, 12))
+    screen.blit(font_sc.render(f"{hi_score:06d}", True, WHITE), (SCREEN_WIDTH//2 - 60, 36))
+    screen.blit(font_sm.render("SCORE<2>", True, YELLOW), (SCREEN_WIDTH - 160, 12))
+    screen.blit(font_sc.render("000000", True, WHITE), (SCREEN_WIDTH - 160, 36))
+    pygame.draw.line(screen, RED, (0, SCREEN_HEIGHT - 24), (SCREEN_WIDTH, SCREEN_HEIGHT - 24), 2)
+    screen.blit(font_sm.render(f"{lives}", True, WHITE), (30, SCREEN_HEIGHT - 30))
+    
+
+    
 # Maya - Barriers
      for b in barriers:
         b.draw(screen)

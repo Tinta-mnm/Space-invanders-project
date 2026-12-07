@@ -1,26 +1,36 @@
+import pygame
+pygame.init() 
+
+screen=pygame.display.set_mode ([800,600]) #This will the dimensions of the layout of the game
+
+#Defining a Class/Objects for Barriers
 class Barriers:
     def __init__(self,x,y):
         self.x = x #This will store the positions of the barriers horizontal
         self.y= y #This will help us asign positions for the four barriers
         self.shape = [ #This will define the shape of the four barriers
-            [0,0,0,1,1,1,1,0,0,0],
-            [0,1,1,1,1,1,1,1,1,0],
-            [1,1,1,1,1,1,1,1,1,1],
-            [1,1,1,0,0,0,0,1,1,1],
-            [1,1,1,0,0,0,0,1,1,1]
+            [0,0,0,3,3,3,3,0,0,0], # Changed it to 4's instead of 1's because it is now storing the barrier health as well
+            [0,3,3,3,3,3,3,3,3,0],
+            [3,3,3,3,3,3,3,3,3,3],
+            [4,4,4,0,0,0,0,3,3,3],
+            [4,4,4,0,0,0,0,4,4,4]
         ]
 
     def draw(self,screen): # This will display the shape of the four barriers
         for row in range(5):
             for column in range(10):
               barrierhealth = self.shape[row][column]
-              if barrierhealth > 0: # If the barrierhealth is greater than 1 it will show
+              if barrierhealth > 0: # If the barrierhealth is greater than 0 it will show
                     #Determining the barrier health color
-				if barrierhealth ==4
-				  barriercolor = (0,255,0) #If the barrier is at its full health then it will show the color green then it'll deterate 
+               if barrierhealth == 3:
+                barriercolor = (0,255,0)
+               elif barrierhealth== 2:
+                    barriercolor= (0,190,0)
+               else:
+                    barriercolor =(0,0,0)
               
               #  if self.shape[row][column] ==1: # determines wheter the shape rows are on or not using the 1's and 0's
-                    pygame.draw.rect(screen,(0,255,0),(self.x + column * 10, self.y + row * 10,10,10)) #defines the ,color,barrier position/ height & size of the barrier
+               pygame.draw.rect(screen, barriercolor,(self.x + column * 10, self.y + row * 10,10,10)) #defines the ,color,barrier position/ height & size of the barrier
 
     def barrierdamage(self,row,column): #This will allow the barriers to break down if they are hit
         self.shape[row][column] -=1
@@ -42,7 +52,7 @@ barrier4= Barriers(615,450)
 
 # Damanging the barriers
 #barrier1.barrierdamage(0,3)
-#print(barrier1.barriercollision(pygame.Rect(105,450,2,10)))
+#print(barrier1.barriercollision(pygame.Rect(105,400,2,10)))
 
 
 #Creating An If Statement to determine screen color

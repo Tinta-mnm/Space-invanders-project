@@ -53,7 +53,7 @@ BLOCK_SIZE= 4
 BARRIER_HITS = 4
 
 
-# Alien Types
+# Alien Types - ARI
 ALIEN_TYPES = [
     {"color": GREEN,   "points": 30},
     {"color": YELLOW,  "points": 20},
@@ -341,8 +341,8 @@ while True:
             if e["alive"] and pb.colliderect(e["rect"]):
                 e["alive"] = False
                 player_bullets.remove(pb)
-                score += ALIEN_TYPES[e["type"]]["points"]
-                hi_score = max(hi_score, score)
+                score += ALIEN_TYPES[e["type"]]["points"] #Ari
+                hi_score = max(hi_score, score)            
                 hit = True
                 break
         if hit:

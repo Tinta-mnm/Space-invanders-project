@@ -7,23 +7,13 @@ import sys
 
 pygame.init()
 
-
-
-
 # Screen Settings-
 SCREEN_WIDTH = 768
 SCREEN_HEIGHT = 576
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("SPACE INVADERS")
 
-
-
-
 # Colours
-
-
-
-
 BLACK       = (0, 0, 0)
 GREEN       = (0, 255, 0)
 DARK_GREEN  = (0, 160, 0)
@@ -35,20 +25,14 @@ YELLOW      = (255, 255, 0)
 CYAN        = (0, 255, 255)
 WHITE       = (255, 255, 255)
 
-
-
-
-
-
-
-
 # Game Constants
 FPS = 60
 
-
-
-
-
+# Player - MUTINTA
+PLAYER_W = 24
+PLAYER_H = 163
+PLAYER_SPEED = 4
+PLAYER_Y = SCREEN_HEIGHT - 48
 
 # Bullets
 BULLET_W = 2
@@ -56,9 +40,6 @@ BULLET_H = 10
 PLAYER_BULLET_SPEED = -7
 ENEMY_BULLET_SPEED = 4
 MAX_PLAYER_BULLETS = 25
-
-
-
 
 # Enemies
 ENEMY_W = 24  # was 16
@@ -77,13 +58,6 @@ ALIEN_TYPES = [
     {"color": YELLOW,  "points": 20},
     {"color": RED,     "points": 10},
 ]
-
-
-
-
-
-
-
 
 # Draw ALIENS 
 
@@ -131,6 +105,20 @@ def draw_alien(surface, x, y, alien_type):
             if pixel:
                 pygame.draw.rect(surface, color,
                     (x + col_idx * scale, y + row_idx * scale, 3, 3))
+
+# DRAW PLAYER -MUTINTA
+
+def draw_player(surface, x, y):
+    pattern = [
+        [0,0,0,0,1,0,0,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,1,1,1,1,1,1,1,0],
+        [1,1,1,1,1,1,1,1,1],
+    ]
+    for row_idx, row in enumerate(pattern):
+        for col_idx, pixel in enumerate(row):
+            if pixel:
+                pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
 
 
 

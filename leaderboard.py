@@ -5,6 +5,15 @@ def get_hi_score():
     file.close()
     return int(lines[0])
 
+def get_hi_scores():
+    file = open("leaderboard.txt", "r")
+    lines = file.readlines()
+    file.close()
+    scores = []
+    for line in lines:
+        scores.append(int(line))
+    return scores
+
 def update_leaderboard(score):
     file = open("leaderboard.txt", "r")
     lines = file.readlines()

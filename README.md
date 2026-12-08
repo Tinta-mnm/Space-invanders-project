@@ -17,8 +17,11 @@ The project was developed as part of the COM4008 Programming Concepts module at 
 To run the game, you will need python and pygame on your computer.
 
 STEP 1: DOWNLOAD OR CLONE THE PROJECT REPOSITORY.
+
 STEP 2: OPEN THE PROJECT FOLDER IN VISUAL STUDIO CODE.
+
 STEP 3: INSTALL PYGAME IF IT IS NOT ALREADY INSTALLED: to install use **pip install pygame**
+
 STEP 4: Run the main python game file: **final.py**
 
 

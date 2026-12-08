@@ -28,7 +28,7 @@ FPS = 60
 
 # Player - MUTINTA
 PLAYER_W = 24
-PLAYER_H = 163
+PLAYER_H = 16
 PLAYER_SPEED = 4
 PLAYER_Y = SCREEN_HEIGHT - 48
 
@@ -304,7 +304,6 @@ while True:
     if keys[pygame.K_RIGHT] and player_x < SCREEN_WIDTH - PLAYER_W:
         player_x += PLAYER_SPEED
 
-
     # UPDATE BULLETS
     for b in player_bullets[:]:
         b.y += PLAYER_BULLET_SPEED
@@ -314,9 +313,6 @@ while True:
         b.y += ENEMY_BULLET_SPEED
         if b.y > SCREEN_HEIGHT:
             enemy_bullets.remove(b)
-
-
-
 
     # MOVE ENEMIES — Every 5 frames (5 blinks) + Side to Side - RHYNN
     alive_enemies = [e for e in enemies if e["alive"]]
@@ -330,9 +326,6 @@ while True:
             if e["rect"].right >= SCREEN_WIDTH - 20 or e["rect"].left <= 20:
                 move_down = True
 
-
-
-
         if move_down:
             enemy_direction *= -1
             for e in enemies:
@@ -340,8 +333,6 @@ while True:
                     e["rect"].y += ENEMY_DROP
                     if e["rect"].bottom >= BARRIER_Y - 10:
                         game_over = True
-
-
 
 
     # ENEMIES FIRE RANDOMLY
@@ -404,31 +395,23 @@ while True:
     pygame.draw.line(screen, RED, (0, SCREEN_HEIGHT - 24), (SCREEN_WIDTH, SCREEN_HEIGHT - 24), 2)
     screen.blit(font_sm.render(f"{lives}", True, WHITE), (30, SCREEN_HEIGHT - 30))
     
-
-    
 # Maya - Barriers
      for b in barriers:
         b.draw(screen)
-
 
     # Enemies — BIGGER
     for e in enemies:
         if e["alive"]:
             draw_alien(screen, e["rect"].x, e["rect"].y, e["type"])
 
-
     # Player - MUTINTA
     if not invulnerable or respawn_timer % 10 < 5:
         draw_player(screen, player_x, PLAYER_Y)
-
 
     # Bullets
     for b in player_bullets:
         pygame.draw.rect(screen, WHITE, b)
     for b in enemy_bullets:
         pygame.draw.rect(screen, RED, b)
-
-
-
 
     pygame.display.flip()

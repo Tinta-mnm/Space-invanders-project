@@ -1,6 +1,7 @@
 import pygame # RYHNN
 import random
 import sys
+import leaderboard
 
 pygame.init()
 
@@ -51,7 +52,6 @@ MOVE_INTERVAL = 5  # moves every 5 frames = "5 blinks"
 NUM_BARRIERS= 4
 BLOCK_SIZE= 4
 BARRIER_HITS = 4
-
 
 # Alien Types - ARI
 ALIEN_TYPES = [
@@ -119,7 +119,7 @@ def draw_player(surface, x, y):
                 pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
 
 #Maya -Barriers
- class Barrier:
+    class Barrier:
     def __init__(self, base_x, base_y):
         self.x = base_x
         self.y = base_y
@@ -151,7 +151,6 @@ def draw_player(surface, x, y):
     def draw(self, surface):
         for (bx, by), block in self.grid.items():
             if block["active"]:
-               
                 if block["hp"] >= 3:
                     c = GREEN
                 elif block["hp"] == 2:
@@ -186,12 +185,13 @@ for row_idx in range(3):
 
 # Game State
 # SCORES - ARI
-
-
 player_x = SCREEN_WIDTH//2 - PLAYER_W//2
 lives = 3
 score = 0
-hi_score = 0
+hi_score = leaderboard.get_hi_score()
+hi_at_start = hi_score
+score_saved = False
+game_over_timer = 0
 player_bullets = []
 enemy_bullets = []
 game_over = False
@@ -214,6 +214,7 @@ def reset_game():
     global enemies, barriers, player_bullets, enemy_bullets, player_x
     global score, lives, game_over, game_won, enemy_direction
     global invulnerable, respawn_timer, frame_counter
+    global hi_at_start, score_saved, game_over_timer
     enemies.clear()
     for row_idx in range(3):
         for col in range(10):
@@ -236,7 +237,9 @@ def reset_game():
     invulnerable = False
     respawn_timer = 0
     frame_counter = 0
-
+    hi_at_start = hi_score
+    score_saved = False
+    game_over_timer = 0
 
 # Main Game Loop
 
@@ -246,7 +249,7 @@ while True:
     frame_counter += 1
 
 
-
+    
 
     # EVENTS
     for event in pygame.event.get():
@@ -265,6 +268,11 @@ while True:
 
 #  GAME OVER / WIN SCREEN - ARI
     if game_over or game_won:
+        if not score_saved:
+            leaderboard.update_leaderboard(score)
+            hi_score = leaderboard.get_hi_score()
+            score_saved = True
+        game_over_timer += 1 
         font_big = pygame.font.Font(None, 56)
         font_sm = pygame.font.Font(None, 32)
         msg = "GAME OVER" if game_over else "YOU WIN!"
@@ -272,6 +280,13 @@ while True:
         restart = font_sm.render("Press R to Restart", True, WHITE)
         screen.blit(text, text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2)))
         screen.blit(restart, restart.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 60)))
+
+        final = font_sm.render(f"Score: {score}", True, WHITE)
+        screen.blit(final, final.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 100)))
+        if score > hi_at_start:
+            new_hi = font_sm.render("NEW HIGH SCORE!", True, YELLOW)
+            screen.blit(new_hi, new_hi.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 140)))
+
         pygame.display.flip()
         continue
 
@@ -282,6 +297,12 @@ while True:
         if respawn_timer > FPS*2:
             invulnerable = False
 
+        # PLAYER MOVEMENT - MUTINTA
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and player_x > 0:
+        player_x -= PLAYER_SPEED
+    if keys[pygame.K_RIGHT] and player_x < SCREEN_WIDTH - PLAYER_W:
+        player_x += PLAYER_SPEED
 
 
     # UPDATE BULLETS
@@ -297,12 +318,10 @@ while True:
 
 
 
-    # MOVE ENEMIES — Every 5 frames (5 blinks) + Side to Side 
+    # MOVE ENEMIES — Every 5 frames (5 blinks) + Side to Side - RHYNN
     alive_enemies = [e for e in enemies if e["alive"]]
     speed = get_enemy_speed()
     move_down = False
-
-
 
 
     if frame_counter % MOVE_INTERVAL == 0:  # Move every 5 frames
@@ -332,8 +351,6 @@ while True:
         enemy_bullets.append(pygame.Rect(bx, shooter["rect"].bottom, BULLET_W, BULLET_H))
 
 
-
-
     # COLLISIONS: Player Bullets vs Enemies = MUTINTA
     for pb in player_bullets[:]:
         hit = False
@@ -352,11 +369,27 @@ while True:
                 player_bullets.remove(pb)
                 break
 
+    # COLLISIONS: Enemy Bullets vs Player & Barriers -  MUTINTA
+    player_rect = pygame.Rect(player_x, PLAYER_Y, PLAYER_W, PLAYER_H)
+    for eb in enemy_bullets[:]:
+        if not invulnerable and eb.colliderect(player_rect):
+            enemy_bullets.remove(eb)
+            lives -= 1
+            if lives <= 0:
+                game_over = True
+            else:
+                invulnerable = True
+                respawn_timer = 0
+            break
+        for barrier in barriers:
+            if barrier.check_hit(eb):
+                enemy_bullets.remove(eb)
+                break
+
+
    # WIN CHECK - ARI
     if not alive_enemies:
         game_won = True
-
-
 
 
     # DRAW EVERYTHING
@@ -384,6 +417,9 @@ while True:
             draw_alien(screen, e["rect"].x, e["rect"].y, e["type"])
 
 
+    # Player - MUTINTA
+    if not invulnerable or respawn_timer % 10 < 5:
+        draw_player(screen, player_x, PLAYER_Y)
 
 
     # Bullets
@@ -396,7 +432,3 @@ while True:
 
 
     pygame.display.flip()
-
-
-
-

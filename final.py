@@ -2,6 +2,7 @@ import pygame # RYHNN
 import random
 import sys
 import leaderboard
+import os
 
 pygame.init()
 
@@ -11,6 +12,26 @@ SCREEN_HEIGHT = 576
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("SPACE INVADERS")
 
+# Background Image - MUTINTA
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+background = None
+
+for extension in ["png", "jpg", "jpeg"]:
+    image_path = os.path.join(
+        BASE_DIR, f"christmasbackground.{extension}"
+    )
+
+    if os.path.exists(image_path):
+        background = pygame.image.load(image_path)
+        break
+
+if background is None:
+    raise FileNotFoundError("Background image is missing!")
+
+background = pygame.transform.scale(
+    background, (SCREEN_WIDTH, SCREEN_HEIGHT)
+)
 # Colours
 BLACK       = (0, 0, 0)
 GREEN       = (0, 255, 0)
@@ -39,7 +60,7 @@ PLAYER_BULLET_SPEED = -7
 ENEMY_BULLET_SPEED = 4
 MAX_PLAYER_BULLETS = 25
 
-# Enemies
+# Enemies- RYHNN
 ENEMY_W = 24  # was 16
 ENEMY_H = 24  # was 16
 BASE_ENEMY_SPEED = 1.2  # was 0.4 — much faster!
@@ -169,7 +190,7 @@ for i in range(NUM_BARRIERS):
     barriers.append(Barrier(spacing*(i+1) - 24, BARRIER_Y))
 
 
-
+#RYHNN
 enemies = []
 enemy_direction = 1
 formation_x = 60
@@ -242,14 +263,11 @@ def reset_game():
     game_over_timer = 0
 
 # Main Game Loop
-
+# RYHNN
 while True:
-    screen.fill(BLACK)
+    screen.blit(background, (0,0))
     clock.tick(FPS)
     frame_counter += 1
-
-
-    
 
     # EVENTS
     for event in pygame.event.get():

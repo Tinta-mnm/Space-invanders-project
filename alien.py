@@ -50,7 +50,7 @@ FPS = 60
 
 
 
-# Bullets
+# Bullets mesurments
 BULLET_W = 2
 BULLET_H = 10
 PLAYER_BULLET_SPEED = -7
@@ -60,7 +60,7 @@ MAX_PLAYER_BULLETS = 25
 
 
 
-# Enemies
+# Enemies mesurements
 ENEMY_W = 24  # was 16
 ENEMY_H = 24  # was 16
 BASE_ENEMY_SPEED = 1.2  # was 0.4 — much faster!
@@ -73,9 +73,9 @@ MOVE_INTERVAL = 5  # moves every 5 frames = "5 blinks"
 
 # Alien Types
 ALIEN_TYPES = [
-    {"color": GREEN,   "points": 30},
-    {"color": YELLOW,  "points": 20},
-    {"color": RED,     "points": 10},
+    {"color": GREEN,   "points": 30}, # alien
+    {"color": YELLOW,  "points": 20}, # crab
+    {"color": RED,     "points": 10}, # octopus
 ]
 
 

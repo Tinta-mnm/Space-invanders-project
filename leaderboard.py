@@ -1,11 +1,11 @@
 #leaderboard - ARI
-def get_hi_score():
+def get_hi_score(): #get highscore
     file = open("leaderboard.txt", "r")
     lines = file.readlines()
     file.close()
     return int(lines[0])
 
-def get_hi_scores():
+def get_hi_scores(): #gives top 5 places from the leaderboard
     file = open("leaderboard.txt", "r")
     lines = file.readlines()
     file.close()
@@ -14,12 +14,13 @@ def get_hi_scores():
         scores.append(int(line))
     return scores
 
-def update_leaderboard(score):
+def update_leaderboard(score): #updates the leaderboard
     file = open("leaderboard.txt", "r")
     lines = file.readlines()
     file.close()
 
-    first = int(lines[0])
+    #clarifying lines
+    first = int(lines[0])        
     second = int(lines[1])
     third = int(lines[2])
     forth = int(lines[3])

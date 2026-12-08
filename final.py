@@ -118,8 +118,8 @@ def draw_player(surface, x, y):
             if pixel:
                 pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
 
-#Maya -Barriers
-    class Barrier:
+# Barriers - MAYA
+class Barrier:
     def __init__(self, base_x, base_y):
         self.x = base_x
         self.y = base_y
@@ -396,7 +396,7 @@ while True:
     screen.blit(font_sm.render(f"{lives}", True, WHITE), (30, SCREEN_HEIGHT - 30))
     
 # Maya - Barriers
-     for b in barriers:
+    for b in barriers:
         b.draw(screen)
 
     # Enemies — BIGGER

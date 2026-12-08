@@ -162,9 +162,10 @@ clock = pygame.time.Clock()
 
 # Helper Functions
 
+# how fast enemies should move depending on how many are still alive
 
 def get_enemy_speed():
-    alive = sum(1 for e in enemies if e["alive"])
+    alive = sum(1 for e in enemies if e["alive"]) # stores how many aliens are alive in alive
     if alive == 0:
         return BASE_ENEMY_SPEED * 3
     return BASE_ENEMY_SPEED * (1 + (30 - alive)*0.04)
@@ -176,7 +177,7 @@ def get_enemy_speed():
 # Main Game Loop
 
 while True:
-    screen.fill(BLACK)
+    screen.fill(BLACK) # clears the screen and the controlled speed, as well as limiting the frames
     clock.tick(FPS)
     frame_counter += 1
 
@@ -185,7 +186,7 @@ while True:
 
     # EVENTS
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+        if event.type == pygame.QUIT: # checking if player closed the window
             pygame.quit()
             sys.exit()
         if event.type == pygame.KEYDOWN:
@@ -194,16 +195,16 @@ while True:
             if event.key == pygame.K_SPACE and not game_over and not game_won:
                 if len(player_bullets) < MAX_PLAYER_BULLETS:
                     bx = player_x + PLAYER_W//2 - BULLET_W//2
-                    player_bullets.append(pygame.Rect(bx, PLAYER_Y - 2, BULLET_W, BULLET_H))
+                    player_bullets.append(pygame.Rect(bx, PLAYER_Y - 2, BULLET_W, BULLET_H)) # shoots a bullet but only if its under the bullet limit
 
 
 
 
 
-    # RESPAWN INVULNERABILITY
+    # RESPAWN INVULNERABILITY, MAKES PLAYER TEMPORALY INVINCIBLE WHN HIT
     if invulnerable:
         respawn_timer += 1
-        if respawn_timer > FPS*2:
+        if respawn_timer > FPS*2: # lasts 2 secs
             invulnerable = False
 
 
@@ -214,10 +215,10 @@ while True:
     # UPDATE BULLETS
     for b in player_bullets[:]:
         b.y += PLAYER_BULLET_SPEED
-        if b.y < 0:
+        if b.y < 0: # makes the bullets go up becuase the player shoots up
             player_bullets.remove(b)
     for b in enemy_bullets[:]:
-        b.y += ENEMY_BULLET_SPEED
+        b.y += ENEMY_BULLET_SPEED # makes bullets goes down becuase enemy shoots down wards
         if b.y > SCREEN_HEIGHT:
             enemy_bullets.remove(b)
 
@@ -242,7 +243,7 @@ while True:
 
 
         if move_down:
-            enemy_direction *= -1
+            enemy_direction *= -1 # makes them change direction when they hit the edge of the screen
             for e in enemies:
                 if e["alive"]:
                     e["rect"].y += ENEMY_DROP
@@ -294,7 +295,7 @@ while True:
 
     # Bullets
     for b in player_bullets:
-        pygame.draw.rect(screen, WHITE, b)
+        pygame.draw.rect(screen, WHITE, b) # draws the bullets of the player white and enemy red
     for b in enemy_bullets:
         pygame.draw.rect(screen, RED, b)
 

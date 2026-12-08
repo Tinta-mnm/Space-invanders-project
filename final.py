@@ -48,8 +48,8 @@ WHITE       = (255, 255, 255)
 FPS = 60
 
 # Player - MUTINTA
-PLAYER_W = 24
-PLAYER_H = 16
+PLAYER_W = 36
+PLAYER_H = 24
 PLAYER_SPEED = 4
 PLAYER_Y = SCREEN_HEIGHT - 48
 
@@ -119,7 +119,6 @@ def draw_alien(surface, x, y, alien_type):
                     (x + col_idx * scale, y + row_idx * scale, 3, 3))
 
 # DRAW PLAYER -MUTINTA
-
 def draw_player(surface, x, y):
     pattern = [
         [0,0,0,0,1,0,0,0,0],
@@ -127,10 +126,17 @@ def draw_player(surface, x, y):
         [0,1,1,1,1,1,1,1,0],
         [1,1,1,1,1,1,1,1,1],
     ]
+
+    scale = 4
+
     for row_idx, row in enumerate(pattern):
         for col_idx, pixel in enumerate(row):
             if pixel:
-                pygame.draw.rect(surface, CYAN, (x + col_idx*2.6, y + row_idx*3, 3, 3))
+                pygame.draw.rect(
+                    surface,
+                    CYAN,
+                    (x + col_idx * scale, y + row_idx * scale, scale, scale)
+                )
 
 # MAYA
 class Barriers:

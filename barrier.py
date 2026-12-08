@@ -9,7 +9,7 @@ class Barriers:
         self.x = x #This will store the positions of the barriers horizontal
         self.y= y #This will help us asign positions for the four barriers
         self.shape = [ #This will define the shape of the four barriers
-            [0,0,0,3,3,3,3,0,0,0], # Changed it to 4's instead of 1's because it is now storing the barrier health as well
+            [0,0,0,3,3,3,3,0,0,0], # Changed it to 3's instead of 1's because it is now storing the barrier health as well
             [0,3,3,3,3,3,3,3,3,0],
             [3,3,3,3,3,3,3,3,3,3],
             [3,3,3,0,0,0,0,3,3,3],
@@ -30,7 +30,7 @@ class Barriers:
                     barriercolor =(0,0,0)
               
               #  if self.shape[row][column] ==1: # determines wheter the shape rows are on or not using the 1's and 0's
-               pygame.draw.rect(screen, barriercolor,(self.x + column * 10, self.y + row * 10,10,10)) #defines the ,color,barrier position/ height & size of the barrier
+               pygame.draw.rect(screen, barriercolor,(self.x + column * 6, self.y + row * 6,6,6)) #defines the ,color,barrier position/ height & size of the barrier
 
     def barrierdamage(self,row,column): #This will allow the barriers to break down if they are hit
         self.shape[row][column] -=1
@@ -39,7 +39,7 @@ class Barriers:
             for column in range(10):
                 blockhealth = self.shape[row][column]
                 if blockhealth > 0:
-                     block = pygame.Rect(self.x + column * 10, self.y + row * 10,10,10)
+                     block = pygame.Rect(self.x + column * 6, self.y + row * 6,6,6)
                      if block.colliderect(bullet):
                         self.barrierdamage(row,column)
                         return True

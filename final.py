@@ -224,6 +224,7 @@ score = 0
 hi_score = leaderboard.get_hi_score()
 hi_at_start = hi_score
 score_saved = False
+top_scores = []
 game_over_timer = 0
 player_bullets = []
 enemy_bullets = []
@@ -301,6 +302,7 @@ while True:
         if not score_saved:
             leaderboard.update_leaderboard(score)
             hi_score = leaderboard.get_hi_score()
+            top_scores = leaderboard.get_hi_scores()
             score_saved = True
         game_over_timer += 1 
         font_big = pygame.font.Font(None, 56)
@@ -317,6 +319,7 @@ while True:
             new_hi = font_sm.render("NEW HIGH SCORE!", True, YELLOW)
             screen.blit(new_hi, new_hi.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 140)))
 
+        show_leaderboard(screen, top_scores)
         pygame.display.flip()
         continue
 
@@ -443,5 +446,6 @@ while True:
         pygame.draw.rect(screen, WHITE, b)
     for b in enemy_bullets:
         pygame.draw.rect(screen, RED, b)
-
+        
+    
     pygame.display.flip()

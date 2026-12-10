@@ -1,11 +1,13 @@
+import pygame
 #leaderboard - ARI
-def get_hi_score(): #get highscore
+#reads highest score -- first line
+def get_hi_score() -> int:
     file = open("leaderboard.txt", "r")
     lines = file.readlines()
     file.close()
     return int(lines[0])
-
-def get_hi_scores(): #gives top 5 places from the leaderboard
+#reads top five scores and appends them to a list
+def get_top_five() -> list:
     file = open("leaderboard.txt", "r")
     lines = file.readlines()
     file.close()
@@ -13,14 +15,13 @@ def get_hi_scores(): #gives top 5 places from the leaderboard
     for line in lines:
         scores.append(int(line))
     return scores
-
-def update_leaderboard(score): #updates the leaderboard
-    file = open("leaderboard.txt", "r")
+#reads the saved scores and current score
+def update_leaderboard(score) -> None:
+    file = open("leaderboard.txt", "r") 
     lines = file.readlines()
     file.close()
-
-    #clarifying lines
-    first = int(lines[0])        
+#assigning names to lines 
+    first = int(lines[0])
     second = int(lines[1])
     third = int(lines[2])
     forth = int(lines[3])
@@ -56,3 +57,16 @@ def update_leaderboard(score): #updates the leaderboard
     file.write(str(forth) + "\n")
     file.write(str(fifth) + "\n")
     file.close()
+
+#got the leaderboard working so the leaderboard shows top five on gameover screen
+def showleaderboard(screen, top_scores):        
+    font = pygame.font.Font(None, 28)
+    title = font.render("TOP 5", True, (255, 255, 255))
+    screen.blit(title, title.get_rect(center=(384, 100)))
+    y = 130
+    place = 1
+    for s in top_scores:
+        line = font.render(str(place) + ".  " + str(s), True, (255, 255, 255))
+        screen.blit(line, line.get_rect(center=(384, y)))
+        y += 28
+        place += 1

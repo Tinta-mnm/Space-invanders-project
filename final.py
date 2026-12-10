@@ -345,7 +345,7 @@ while True:
     # RESPAWN INVULNERABILITY - ARI
     if invulnerable:
         respawn_timer += 1
-        if respawn_timer > FPS/2: # temp decrease
+        if respawn_timer > FPS:
             invulnerable = False
 
         # PLAYER MOVEMENT - MUTINTA

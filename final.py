@@ -202,6 +202,8 @@ barrier4 = Barriers(604,BARRIER_Y)
 
 barriers = [barrier1, barrier2, barrier3, barrier4]
 
+#ARI
+NUM_BARRIERS = len(barriers)
 #RYHNN
 enemies = []
 enemy_direction = 1
@@ -257,9 +259,18 @@ def reset_game():
                 "type": row_idx,
                 "alive": True
             })
+    
+    """for i in range(NUM_BARRIERS):
+        barriers.append(Barriers(spacing*(i+1) - 24, BARRIER_Y))"""
+    for barrier in barriers: # clear up loop
+        del barrier
     barriers.clear()
-    for i in range(NUM_BARRIERS):
-        barriers.append(Barrier(spacing*(i+1) - 24, BARRIER_Y))
+    barrier1 = Barriers(64,BARRIER_Y)
+    barrier2 = Barriers(244,BARRIER_Y)
+    barrier3 = Barriers(424,BARRIER_Y)
+    barrier4 = Barriers(604,BARRIER_Y)
+
+    barriers = [barrier1, barrier2, barrier3, barrier4]
     player_bullets.clear()
     enemy_bullets.clear()
     player_x = SCREEN_WIDTH//2 - PLAYER_W//2
@@ -301,14 +312,20 @@ while True:
     if game_over or game_won:
         if not score_saved:
             leaderboard.update_leaderboard(score)
-            hi_score = leaderboard.get_hi_score()
-            top_scores = leaderboard.get_hi_scores()
+            get_score = getattr(leaderboard, 'get_hi_score')
+            hi_score = get_score()
+            get_scores = getattr(leaderboard, 'get_top_five')
+            top_scores = get_scores() 
             score_saved = True
         game_over_timer += 1 
         font_big = pygame.font.Font(None, 56)
         font_sm = pygame.font.Font(None, 32)
         msg = "GAME OVER" if game_over else "YOU WIN!"
-        text = font_big.render(msg, True, RED if game_over else GREEN)
+        if game_over:
+            txt_color = RED
+        else:
+            txt_color = GREEN
+        text = font_big.render(msg, True, txt_color)
         restart = font_sm.render("Press R to Restart", True, WHITE)
         screen.blit(text, text.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2)))
         screen.blit(restart, restart.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 60)))
@@ -319,7 +336,8 @@ while True:
             new_hi = font_sm.render("NEW HIGH SCORE!", True, YELLOW)
             screen.blit(new_hi, new_hi.get_rect(center=(SCREEN_WIDTH//2, SCREEN_HEIGHT//2 + 140)))
 
-        show_leaderboard(screen, top_scores)
+        leaderboard.showleaderboard(screen, top_scores)
+        
         pygame.display.flip()
         continue
 
@@ -327,7 +345,7 @@ while True:
     # RESPAWN INVULNERABILITY - ARI
     if invulnerable:
         respawn_timer += 1
-        if respawn_timer > FPS*2:
+        if respawn_timer > FPS/2: # temp decrease
             invulnerable = False
 
         # PLAYER MOVEMENT - MUTINTA

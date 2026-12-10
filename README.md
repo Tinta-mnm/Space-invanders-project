@@ -1,4 +1,4 @@
-This project is a Christmas themed recreation of the classic space invaders arcade game developed using python and the pygame library. 
+This project is a Christmas themed recreation of the classic Space Invaders arcade game developed using python and the pygame library. 
 
 The game features a festive visual design, incorporating Christmas-inspired backgrounds and graphics to give the traditional arcade game a seasonal twist.
 

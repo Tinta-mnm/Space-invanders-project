@@ -1,14 +1,13 @@
-import pygame # RYHNN
+import pygame 
 import random
 import sys
-import leaderboard
 import os
 
 pygame.init()
 
-# Screen Settings-
-SCREEN_WIDTH = 768
-SCREEN_HEIGHT = 576
+# Screen Settings- 
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("SPACE INVADERS")
 

@@ -1,3 +1,38 @@
+import pygame # RYHNN
+import random
+import sys
+import leaderboard
+import os
+
+pygame.init()
+
+# Screen Settings-
+SCREEN_WIDTH = 768
+SCREEN_HEIGHT = 576
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption("SPACE INVADERS")
+
+# Background Image - MUTINTA
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+background = None
+
+for extension in ["png", "jpg", "jpeg"]:
+    image_path = os.path.join(
+        BASE_DIR, f"christmasbackground.{extension}"
+    )
+
+    if os.path.exists(image_path):
+        background = pygame.image.load(image_path)
+        break
+
+if background is None:
+    raise FileNotFoundError("Background image is missing!")
+
+background = pygame.transform.scale(
+    background, (SCREEN_WIDTH, SCREEN_HEIGHT)
+
+
 # Player
 PLAYER_W = 24
 PLAYER_H = 16
@@ -82,3 +117,4 @@ def draw_player(surface, x, y):
     if not invulnerable or respawn_timer % 10 < 5:
         draw_player(screen, player_x, PLAYER_Y)
 
+pygame.display.flip()

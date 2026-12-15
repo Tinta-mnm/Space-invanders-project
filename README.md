@@ -53,11 +53,12 @@ STEP 4: Run the main python game file: **final.py**
 The project was developed collaboratively, with each group member responsible for a different game requirement.
 ## Group Contributions
 
-| Group Member | Responsibility |
-|---|---|
-| Your Name | Player movement, shooting and lives |
-| Member 2 | Alien movement and shooting |
-| Member 3 | Protective barriers |
+| Group Member | Assigned Requirement | Responsibilities |
+|---|---|---|
+| RYHANN RAWSON | Alien Invaders | Alien movement, shooting and speed adjustments |
+| MUTINTA NAMAUNGA NAMANGONZE| Player/Defender | Player movement, shooting, collision detection and lives |
+| MAYA PROVERBS| Barriers | Barrier damage when hit by player and enemy bullets |
+| ARIANE KORANGI | SCORES | Player scores, high scores and lives when hit with both player and Alien bullets |
 
 7.**Testing and Development**
 

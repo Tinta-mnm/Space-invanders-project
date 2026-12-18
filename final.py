@@ -204,6 +204,7 @@ barriers = [barrier1, barrier2, barrier3, barrier4]
 
 #ARI
 NUM_BARRIERS = len(barriers)
+
 #RYHNN
 enemies = []
 enemy_direction = 1
@@ -260,8 +261,7 @@ def reset_game():
                 "alive": True
             })
     
-    """for i in range(NUM_BARRIERS):
-        barriers.append(Barriers(spacing*(i+1) - 24, BARRIER_Y))"""
+
     for barrier in barriers: # clear up loop
         del barrier
     barriers.clear()
